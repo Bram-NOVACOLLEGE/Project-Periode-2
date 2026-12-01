@@ -1,38 +1,38 @@
 import random
 
 
-class Kaart:
-    def __init__(self, waarde, kleur):
-        self.waarde = waarde
-        self.kleur = kleur
+class Card:
+    def __init__(self, value, color):
+        self.value = value
+        self.color = color
 
     def __str__(self):
-        return f"{self.naam(self.waarde)} van {self.kleur}"
+        return f"{self.name(self.value)} of {self.color}"
 
-    def naam(self, waarde):
-        namen = {11: "Boer", 12: "Vrouw", 13: "Heer", 14: "Aas"}
-        return namen.get(waarde, str(waarde))
+    def name(self, value):
+        names = {11: "Jack", 12: "Queen", 13: "King", 14: "Ace"}
+        return names.get(value, str(value))
 
 
 class Deck:
     def __init__(self):
-        self.kaarten = []
-        self.maak_deck()
+        self.cards = []
+        self.create_deck()
 
-    def maak_deck(self):
-        kleuren = ["Harten", "Ruiten", "Klaveren", "Schoppen"]
-        waarden = range(2, 15)
-        for kleur in kleuren:
-            for waarde in waarden:
-                nieuwe_kaart = Kaart(waarde, kleur)
-                self.kaarten.append(nieuwe_kaart)
+    def create_deck(self):
+        colors = ["Hearts", "Diamonds", "Clubs", "Spades"]
+        values = range(2, 15)
+        for color in colors:
+            for value in values:
+                new_card = Card(value, color)
+                self.cards.append(new_card)
 
-    def schudden(self):
-        random.shuffle(self.kaarten)
+    def shuffle(self):
+        random.shuffle(self.cards)
 
 
 deck = Deck()
-deck.schudden()
+deck.shuffle()
 
-for kaart in deck.kaarten:
-    print(kaart)
+for card in deck.cards:
+    print(card)
